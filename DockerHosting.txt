@@ -1,0 +1,19 @@
+Try Ubuntu's package first:
+sudo apt update
+sudo apt install -y docker-compose-v2
+docker compose version
+
+If apt says that package can't be found (older Ubuntu), install Docker's official packages instead, which include Compose:
+sudo apt remove -y docker.io
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable" | sudo tee /etc/apt/sources.list.d/docker.list
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+docker compose version
+
+From inside ~/grant-dashboard-application:
+sudo docker compose up -d --build
+sudo docker compose ps          # both containers should be "running"
+sudo docker compose logs -f     # watch for errors, Ctrl+C to exit
