@@ -1,0 +1,7 @@
+running locally :
+uvicorn src.api.main:app --reload --port 8000 
+npm run dev
+
+running on the server:
+docker compose up -d --build
+docker compose down
